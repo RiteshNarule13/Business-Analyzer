@@ -1,0 +1,886 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BusinessTrend AI | Business Intelligence</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --navy: #151b32;
+    --navy-light: #202945;
+    --purple: #6857ed;
+    --purple-light: #f0eeff;
+    --bg: #f6f7fb;
+    --white: #fff;
+    --text: #20263a;
+    --muted: #8991a5;
+    --border: #e9ebf2;
+    --green: #169b72;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+
+button, input, textarea { font: inherit; }
+
+.app {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 245px;
+    background: var(--navy);
+    color: white;
+    padding: 25px 17px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.brand {
+    font-size: 21px;
+    font-weight: 800;
+    padding: 4px 12px 35px;
+    letter-spacing: -.7px;
+}
+
+.brand span { color: #9588ff; }
+
+.nav-label {
+    color: #818ba5;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+    padding: 0 12px;
+    margin: 15px 0 12px;
+}
+
+.nav-item {
+    padding: 12px;
+    border-radius: 9px;
+    color: #b6bfd2;
+    font-size: 13px;
+    margin-bottom: 5px;
+    cursor: pointer;
+}
+
+.nav-item.active {
+    color: white;
+    background: #34345e;
+}
+
+.nav-item:hover { background: #292f4c; }
+
+.sidebar-bottom {
+    margin-top: auto;
+    border-top: 1px solid #303851;
+    padding: 18px 10px 0;
+    font-size: 12px;
+    color: #aab3c7;
+    line-height: 1.8;
+}
+
+/* MAIN */
+
+.main {
+    flex: 1;
+    min-width: 0;
+}
+
+.topbar {
+    height: 75px;
+    background: white;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 36px;
+}
+
+.breadcrumb {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.breadcrumb strong { color: var(--text); }
+
+.user {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.avatar {
+    background: var(--purple-light);
+    color: var(--purple);
+    height: 50px;
+    width: 50px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    font-weight: 800;
+}
+
+.content {
+    max-width: 1450px;
+    padding: 32px 36px;
+    margin: auto;
+}
+
+.page-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 26px;
+    gap: 15px;
+}
+
+.page-heading h1 {
+    font-size: 25px;
+    letter-spacing: -.8px;
+    margin: 0 0 6px;
+}
+
+.page-heading p {
+    color: var(--muted);
+    font-size: 12px;
+    margin: 0;
+}
+
+.tag {
+    background: #e9f7f1;
+    color: var(--green);
+    border-radius: 20px;
+    padding: 8px 13px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* CARDS */
+
+.card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    box-shadow: 0 3px 12px rgba(20,30,60,.025);
+}
+
+.card-title {
+    padding: 19px 21px;
+    border-bottom: 1px solid var(--border);
+}
+
+.card-title h2 {
+    font-size: 14px;
+    margin: 0;
+}
+
+.card-title p {
+    font-size: 11px;
+    color: var(--muted);
+    margin: 5px 0 0;
+}
+
+.section-title {
+    font-size: 14px;
+    font-weight: 800;
+    margin: 27px 0 14px;
+}
+
+/* UPLOAD */
+
+.workspace {
+    display: grid;
+    grid-template-columns: 340px minmax(0,1fr);
+    gap: 20px;
+    align-items: start;
+}
+
+.upload-body { padding: 21px; }
+
+.field { margin-bottom: 21px; }
+
+.field label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 9px;
+}
+
+.dropzone {
+    border: 1px dashed #cdd1df;
+    border-radius: 10px;
+    padding: 21px 10px;
+    text-align: center;
+    cursor: pointer;
+    background: #fafaff;
+    transition: .2s;
+}
+
+.dropzone:hover {
+    border-color: var(--purple);
+    background: #f6f4ff;
+}
+
+.drop-icon {
+    font-size: 24px;
+    color: var(--purple);
+    margin-bottom: 8px;
+}
+
+.dropzone strong {
+    display: block;
+    font-size: 12px;
+}
+
+.dropzone small {
+    display: block;
+    color: var(--muted);
+    font-size: 10px;
+    margin-top: 5px;
+}
+
+input[type=file] { display: none; }
+
+.file-names {
+    color: var(--green);
+    font-size: 10px;
+    margin-top: 7px;
+    overflow-wrap: anywhere;
+}
+
+textarea {
+    width: 100%;
+    border: 1px solid var(--border);
+    padding: 12px;
+    border-radius: 9px;
+    min-height: 95px;
+    resize: vertical;
+    font-size: 12px;
+    color: var(--text);
+}
+
+textarea:focus {
+    outline: none;
+    border-color: var(--purple);
+}
+
+.primary-btn {
+    width: 100%;
+    background: var(--purple);
+    color: white;
+    padding: 13px;
+    border: 0;
+    border-radius: 9px;
+    font-weight: 700;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.primary-btn:hover { background: #5545d4; }
+.primary-btn:disabled { opacity: .6; cursor: wait; }
+
+/* EMPTY STATE */
+
+.empty {
+    min-height: 430px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 25px;
+}
+
+.empty-symbol {
+    width: 65px;
+    height: 65px;
+    background: var(--purple-light);
+    color: var(--purple);
+    border-radius: 18px;
+    display: grid;
+    place-items: center;
+    font-size: 27px;
+}
+
+.empty h3 { font-size: 16px; margin: 18px 0 5px; }
+
+.empty p {
+    font-size: 12px;
+    color: var(--muted);
+    max-width: 280px;
+    line-height: 1.7;
+}
+
+/* REPORT */
+
+.report { display: none; }
+
+.report-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 19px 21px;
+    border-bottom: 1px solid var(--border);
+}
+
+.report-top h2 { margin: 0; font-size: 15px; }
+
+.report-top small {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.secondary-btn {
+    background: white;
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 9px 13px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.report-content { padding: 22px; }
+
+.report-section { margin-bottom: 26px; }
+
+.report-section h3 {
+    font-size: 13px;
+    margin: 0 0 13px;
+}
+
+.summary {
+    background: #f7f6ff;
+    border: 1px solid #eae7ff;
+    border-radius: 10px;
+    padding: 17px;
+    font-size: 12px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+}
+
+.metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(130px,1fr));
+    gap: 12px;
+}
+
+.metric {
+    border: 1px solid var(--border);
+    padding: 15px;
+    border-radius: 10px;
+}
+
+.metric small {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.metric h2 {
+    font-size: 21px;
+    margin: 8px 0 2px;
+}
+
+.insight-list { display: grid; gap: 10px; }
+
+.insight {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 15px;
+}
+
+.insight-title {
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.6;
+}
+
+.insight p {
+    font-size: 11px;
+    color: #788197;
+    line-height: 1.7;
+    margin: 7px 0 0;
+}
+
+.priority {
+    display: inline-block;
+    padding: 5px 8px;
+    border-radius: 5px;
+    font-size: 9px;
+    font-weight: 800;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+.high { background: #fff0f0; color: #c34a54; }
+.medium { background: #fff5e6; color: #ae7419; }
+.low { background: #eaf8f0; color: #21815c; }
+
+.error {
+    display: none;
+    margin-top: 12px;
+    padding: 12px;
+    border-radius: 8px;
+    color: #bd3444;
+    background: #fff0f0;
+    font-size: 11px;
+    overflow-wrap: anywhere;
+}
+
+footer {
+    color: #a0a6b5;
+    text-align: center;
+    font-size: 10px;
+    padding: 30px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1000px) {
+    .sidebar { width: 190px; }
+    .workspace { grid-template-columns: 1fr; }
+}
+
+@media(max-width:700px) {
+    .sidebar { display: none; }
+    .topbar { padding: 0 17px; }
+    .content { padding: 24px 15px; }
+    .page-heading h1 { font-size: 21px; }
+    .page-heading { align-items: flex-start; }
+}
+
+@media print {
+    .sidebar, .topbar, .upload-card, footer,
+    .report-top button { display: none !important; }
+
+    .app, .main { display: block; }
+    .content { padding: 0; }
+    .workspace { display: block; }
+    .report { display: block !important; }
+    body { background: white; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<aside class="sidebar">
+    <div class="brand">Business<span>Trend AI.</span></div>
+
+    <div class="nav-label">WORKSPACE</div>
+    <div class="nav-item active">▦ &nbsp; Overview</div>
+    <div class="nav-item" onclick="document.getElementById('csvFiles').click()">↥ &nbsp; Upload Data</div>
+    <div class="nav-item" onclick="document.getElementById('reportView').scrollIntoView({behavior:'smooth'})">▤ &nbsp; Reports</div>
+
+    <div class="nav-label">TOOLS</div>
+    <div class="nav-item">✧ &nbsp; AI Insights</div>
+    <div class="nav-item">◷ &nbsp; Activity</div>
+
+    <div class="sidebar-bottom">
+        <strong>BusinessTrend AI Analytics</strong><br>
+        Powered by Gemini AI<br>
+        Version 1.0.0
+    </div>
+</aside>
+
+<main class="main">
+
+    <header class="topbar">
+        <div class="breadcrumb">Workspace &nbsp; / &nbsp; <strong>Overview</strong></div>
+        <div class="user">
+            <div class="avatar">Trend AI</div>
+            <span>Analytics Workspace</span>
+        </div>
+    </header>
+
+    <div class="content">
+
+        <div class="page-heading">
+            <div>
+                <h1>Business Intelligence</h1>
+                <p>Transform your business data into actionable intelligence.</p>
+            </div>
+            <span class="tag">● AI Engine Ready</span>
+        </div>
+
+        <div class="workspace">
+
+            <!-- UPLOAD PANEL -->
+
+            <section class="card upload-card">
+
+                <div class="card-title">
+                    <h2>Generate New Report</h2>
+                    <p>Provide your business data for AI analysis.</p>
+                </div>
+
+                <div class="upload-body">
+
+                    <div class="field">
+                        <label>01 / Business Data (CSV)</label>
+
+                        <label class="dropzone" for="csvFiles">
+                            <div class="drop-icon">⇧</div>
+                            <strong>Upload CSV files</strong>
+                            <small>Click to browse · CSV format</small>
+                        </label>
+
+                        <input type="file" id="csvFiles" accept=".csv" multiple>
+                        <div class="file-names" id="csvNames"></div>
+                    </div>
+
+                    <div class="field">
+                        <label>02 / Visual Data (Images)</label>
+
+                        <label class="dropzone" for="imageFiles">
+                            <div class="drop-icon">▧</div>
+                            <strong>Upload business images</strong>
+                            <small>PNG, JPG, JPEG, WEBP</small>
+                        </label>
+
+                        <input type="file" id="imageFiles" accept="image/*" multiple>
+                        <div class="file-names" id="imageNames"></div>
+                    </div>
+
+                    <div class="field">
+                        <label>03 / Analysis Objective</label>
+
+                        <textarea id="description">Analyze business performance, identify sales trends, find areas for improvement, and provide actionable recommendations.</textarea>
+                    </div>
+
+                    <button class="primary-btn" id="generateBtn" onclick="generateReport()">
+                        ✧ &nbsp; Generate AI Report
+                    </button>
+
+                    <div class="error" id="errorBox"></div>
+
+                </div>
+            </section>
+
+            <!-- REPORT PANEL -->
+
+            <section class="card">
+
+                <div class="empty" id="emptyState">
+                    <div class="empty-symbol">✧</div>
+                    <h3>Your intelligence report</h3>
+                    <p>Upload your business data and generate a report. Your insights will appear here.</p>
+                </div>
+
+                <div class="report" id="reportView">
+
+                    <div class="report-top">
+                        <div>
+                            <h2>AI Analysis Report</h2>
+                            <small id="generatedAt"></small>
+                        </div>
+
+                        <button class="secondary-btn" onclick="window.print()">
+                            ⇩ &nbsp; Export / Print
+                        </button>
+                    </div>
+
+                    <div class="report-content" id="reportContent"></div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </div>
+
+    <footer>BusinessTrend AI · AI-Powered Business Intelligence Platform</footer>
+
+</main>
+</div>
+
+<script>
+
+const csvInput = document.getElementById("csvFiles");
+const imageInput = document.getElementById("imageFiles");
+
+csvInput.addEventListener("change", () => {
+    document.getElementById("csvNames").textContent =
+        [...csvInput.files].map(f => f.name).join(", ");
+});
+
+imageInput.addEventListener("change", () => {
+    document.getElementById("imageNames").textContent =
+        [...imageInput.files].map(f => f.name).join(", ");
+});
+
+function esc(value) {
+    return String(value ?? "").replace(/[&<>"']/g, c => ({
+        "&":"&amp;", "<":"&lt;", ">":"&gt;",
+        '"':"&quot;", "'":"&#39;"
+    })[c]);
+}
+
+function arr(value) {
+    if (Array.isArray(value)) return value;
+    return value == null ? [] : [value];
+}
+
+function parseData(value) {
+    if (typeof value !== "string") return value;
+
+    try { return JSON.parse(value); }
+    catch { return value; }
+}
+
+function section(title, content) {
+    return `
+        <div class="report-section">
+            <h3>${title}</h3>
+            ${content}
+        </div>
+    `;
+}
+
+function renderReport(response) {
+
+    let data = response?.data ?? response?.report ??
+               response?.result ?? response;
+
+    data = parseData(data);
+
+    if (data?.data && typeof data.data === "object") {
+        data = data.data;
+    }
+
+    if (typeof data === "string") {
+        data = {summary:data};
+    }
+
+    if (data?.output) {
+        const parsed = parseData(data.output);
+        data = typeof parsed === "string"
+            ? {...data, summary:parsed}
+            : parsed;
+    }
+
+    let html = "";
+
+    const summary = data?.summary ??
+                    data?.executive_summary ??
+                    data?.executiveSummary;
+
+    if (summary) {
+        html += section(
+            "Executive Summary",
+            `<div class="summary">${esc(summary)}</div>`
+        );
+    }
+
+    const metrics = arr(data?.key_metrics ?? data?.metrics);
+
+    if (metrics.length) {
+        html += section(
+            "Key Performance Indicators",
+            `<div class="metrics">${metrics.map(m => `
+                <div class="metric">
+                    <small>${esc(m.name ?? m.label ?? "Metric")}</small>
+                    <h2>${esc(m.value ?? m.amount ?? "—")}</h2>
+                    <small>${esc(m.unit ?? "")}</small>
+                </div>
+            `).join("")}</div>`
+        );
+    }
+
+    const trends = arr(data?.trends);
+
+    if (trends.length) {
+        html += section(
+            "Business Trends",
+            `<div class="insight-list">${trends.map(t => {
+                const title = typeof t === "string"
+                    ? t
+                    : t.description ?? t.name ?? t.title ?? "Business trend";
+
+                return `
+                    <div class="insight">
+                        <div class="insight-title">${esc(title)}</div>
+                        ${t.impact ? `<p>${esc(t.impact)}</p>` : ""}
+                    </div>
+                `;
+            }).join("")}</div>`
+        );
+    }
+
+    const recommendations = arr(data?.recommendations);
+
+    if (recommendations.length) {
+        html += section(
+            "Strategic Recommendations",
+            `<div class="insight-list">${recommendations.map(r => {
+
+                if (typeof r === "string") {
+                    const parsed = parseData(r);
+
+                    if (typeof parsed === "object" && parsed !== null) {
+                        r = parsed;
+                    } else {
+                        return `<div class="insight">
+                            <div class="insight-title">${esc(r)}</div>
+                        </div>`;
+                    }
+                }
+
+                const p = String(r.priority ?? "medium").toLowerCase();
+                const priority = ["high","medium","low"].includes(p) ? p : "medium";
+
+                return `
+                    <div class="insight">
+                        <span class="priority ${priority}">
+                            ${esc(priority)} priority
+                        </span>
+
+                        <div class="insight-title">
+                            ${esc(r.action ?? r.title ?? r.recommendation ?? "Recommended Action")}
+                        </div>
+
+                        ${r.rationale ?? r.reason ?? r.description ? `
+                            <p>${esc(r.rationale ?? r.reason ?? r.description)}</p>
+                        ` : ""}
+                    </div>
+                `;
+            }).join("")}</div>`
+        );
+    }
+
+    const visual = arr(data?.visual_insights);
+
+    if (visual.length) {
+        html += section(
+            "Visual Insights",
+            `<div class="insight-list">${visual.map(v => `
+                <div class="insight">
+                    <div class="insight-title">${esc(
+                        typeof v === "string" ? v : v.description ?? v.title ?? "Visual insight"
+                    )}</div>
+                </div>
+            `).join("")}</div>`
+        );
+    }
+
+    const correlations = arr(data?.correlations);
+
+    if (correlations.length) {
+        html += section(
+            "Data Correlations",
+            `<div class="insight-list">${correlations.map(c => `
+                <div class="insight">
+                    <div class="insight-title">${esc(
+                        typeof c === "string" ? c : c.description ?? c.title ?? "Correlation"
+                    )}</div>
+                </div>
+            `).join("")}</div>`
+        );
+    }
+
+    if (!html) {
+        const output = typeof data === "string"
+            ? data
+            : JSON.stringify(data, null, 2);
+
+        html = section("Report Details",
+            `<div class="summary">${esc(output)}</div>`);
+    }
+
+    document.getElementById("reportContent").innerHTML = html;
+    document.getElementById("generatedAt").textContent =
+        "Generated " + new Date().toLocaleString();
+
+    document.getElementById("emptyState").style.display = "none";
+    document.getElementById("reportView").style.display = "block";
+}
+
+async function generateReport() {
+
+    const csv = [...csvInput.files];
+    const images = [...imageInput.files];
+
+    if (!csv.length && !images.length) {
+        showError("Please upload at least one CSV file or image.");
+        return;
+    }
+
+    const btn = document.getElementById("generateBtn");
+    btn.disabled = true;
+    btn.textContent = "Analyzing business data...";
+
+    document.getElementById("errorBox").style.display = "none";
+
+    const form = new FormData();
+
+    csv.forEach(f => form.append("csv_files", f));
+    images.forEach(f => form.append("image_files", f));
+
+    form.append("description",
+        document.getElementById("description").value);
+
+    try {
+
+        const response = await fetch("/generate-report-instant", {
+            method:"POST",
+            body:form
+        });
+
+        const raw = await response.text();
+
+        let result;
+        try { result = JSON.parse(raw); }
+        catch { result = raw; }
+
+        if (!response.ok) {
+            const msg = typeof result === "object"
+                ? result.detail ?? result.error ?? JSON.stringify(result)
+                : result;
+
+            throw new Error(msg || `HTTP ${response.status}`);
+        }
+
+        if (result?.success === false) {
+            throw new Error(result.error ?? "Report generation failed");
+        }
+
+        renderReport(result);
+
+    } catch (error) {
+        showError("Report generation failed: " + error.message);
+    } finally {
+        btn.disabled = false;
+        btn.textContent = "✧  Generate AI Report";
+    }
+}
+
+function showError(message) {
+    const box = document.getElementById("errorBox");
+    box.textContent = message;
+    box.style.display = "block";
+}
+
+</script>
+
+</body>
+</html>
